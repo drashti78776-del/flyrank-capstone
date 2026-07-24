@@ -35,5 +35,14 @@ This document compares the quality, robustness, and development efficiency of th
 
 ---
 
+## AI Mistakes Caught
+
+During the review of the code generated in **Round One (Vague Prompt)**, we caught several critical mistakes:
+1. **Invalid Input Validation Logic:** The AI failed to implement proper regular expression sanitization for text inputs. It allowed names to contain numbers and symbols (e.g., `"Jane123!"`) and allowed usernames to contain spaces (e.g., `"jane doe"`), which would violate standard database constraints.
+2. **Broken Validation UX Flow:** The validation check was set to trigger only on form submission, but the error state was never updated as the user corrected their inputs. Once an error was displayed, it remained on the screen even after the user resolved the issue, until they clicked submit again.
+3. **Unbounded Data Input:** The AI did not enforce a length limit or character constraint on the `bio` text area, which could lead to layout breakage or database insertion failures.
+
+---
+
 ## Key Takeaway
 Providing a precise prompt with file references, clear constraints, visual/aesthetics instructions, and a test-driven verification step yields code that is production-ready, highly accessible, and fully verified. Vague prompts require significant developer oversight, making them slower and more error-prone end-to-end.

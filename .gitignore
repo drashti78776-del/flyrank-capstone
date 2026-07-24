@@ -56,3 +56,9 @@ web_modules/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Build outputs
+dist
+dist-ssr
+*.local
+temp-vite/

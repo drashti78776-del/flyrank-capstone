@@ -1,0 +1,490 @@
+/* Theme preference overrides for the whole page */
+html[data-theme="light"] {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #f9f8f6;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+}
+
+html[data-theme="dark"] {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #0b0c10;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+  --accent: #c084fc;
+  --accent-bg: rgba(192, 132, 252, 0.15);
+  --accent-border: rgba(192, 132, 252, 0.5);
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+}
+
+/* Settings Form Component Container */
+.settings-container {
+  --primary-color: hsl(262, 83%, 58%);
+  --primary-hover: hsl(262, 83%, 50%);
+  --primary-light: hsla(262, 83%, 58%, 0.15);
+  --error-color: hsl(354, 84%, 57%);
+  --error-light: hsla(354, 84%, 57%, 0.1);
+  --success-color: hsl(142, 71%, 45%);
+  --success-light: hsla(142, 71%, 45%, 0.1);
+  
+  /* Glassmorphism defaults (Light theme) */
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 0, 0, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --text-primary: #1e1b4b;
+  --text-secondary: #475569;
+  --card-shadow: 0 20px 40px 0 rgba(31, 38, 135, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Apply dark variables for prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  .settings-container {
+    --input-bg: rgba(20, 20, 25, 0.6);
+    --input-border: rgba(255, 255, 255, 0.15);
+    --glass-bg: rgba(30, 31, 41, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --primary-light: hsla(262, 83%, 70%, 0.2);
+    --card-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Explicit Light Theme Overrides */
+[data-theme="light"] .settings-container {
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-border: rgba(0, 0, 0, 0.15);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --text-primary: #1e1b4b;
+  --text-secondary: #475569;
+  --primary-light: hsla(262, 83%, 58%, 0.15);
+  --card-shadow: 0 20px 40px 0 rgba(31, 38, 135, 0.08);
+}
+
+/* Explicit Dark Theme Overrides */
+[data-theme="dark"] .settings-container {
+  --input-bg: rgba(20, 20, 25, 0.6);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --glass-bg: rgba(30, 31, 41, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --primary-light: hsla(262, 83%, 70%, 0.2);
+  --card-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Card Styling */
+.settings-card {
+  width: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.settings-card:hover {
+  box-shadow: var(--card-shadow), 0 0 20px 2px var(--primary-light);
+}
+
+/* Header */
+.settings-header {
+  margin-bottom: 32px;
+}
+
+.settings-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.settings-description {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Success Banner */
+.success-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--success-light);
+  border: 1px solid var(--success-color);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.success-message-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.success-icon {
+  color: var(--success-color);
+  flex-shrink: 0;
+}
+
+.success-message {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.close-banner-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.close-banner-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+/* Form Layout */
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.2px;
+}
+
+/* Inputs, Select, Textarea */
+.form-input,
+.form-select,
+.form-textarea {
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+  border-color: var(--text-secondary);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* Textarea specifically */
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Error States */
+.form-input.input-error,
+.form-select.input-error,
+.form-textarea.input-error {
+  border-color: var(--error-color);
+}
+
+.form-input.input-error:focus,
+.form-select.input-error:focus,
+.form-textarea.input-error:focus {
+  box-shadow: 0 0 0 4px var(--error-light);
+}
+
+.error-message {
+  font-size: 13px;
+  color: var(--error-color);
+  font-weight: 500;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Character Counter */
+.char-counter {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.char-counter.warning {
+  color: #f59e0b;
+}
+
+.char-counter.limit {
+  color: var(--error-color);
+  font-weight: 600;
+}
+
+/* Fieldsets for Checkboxes */
+.form-fieldset {
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.form-legend {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0 8px;
+}
+
+/* Custom Checkbox/Switch Style */
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.checkbox-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 16px;
+  flex: 1;
+}
+
+.checkbox-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.checkbox-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* The actual hidden input */
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Custom Switch Toggle visually */
+.switch-visual {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  background-color: var(--input-border);
+  border-radius: 30px;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.switch-visual::after {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Checked state visual */
+.checkbox-input:checked + .switch-visual {
+  background-color: var(--primary-color);
+}
+
+.checkbox-input:checked + .switch-visual::after {
+  transform: translateX(22px);
+}
+
+/* Focus and hover states on toggle switch */
+.checkbox-item:hover .switch-visual {
+  filter: brightness(0.95);
+}
+
+.checkbox-input:focus-visible + .switch-visual {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-light);
+  border-color: var(--primary-color);
+}
+
+/* Submit Section */
+.form-actions {
+  margin-top: 12px;
+}
+
+.submit-btn {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px var(--primary-light);
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 20px var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.spinner {
+  animation: rotate 1s linear infinite;
+  width: 18px;
+  height: 18px;
+}
+
+.spinner-circle {
+  stroke: currentColor;
+  stroke-dasharray: 42;
+  stroke-dashoffset: 14;
+  stroke-linecap: round;
+}
+
+/* Animations */
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive Overrides */
+@media (max-width: 600px) {
+  .settings-card {
+    padding: 24px;
+    border-radius: 16px;
+  }
+  .settings-title {
+    font-size: 26px;
+  }
+  .form-fieldset {
+    padding: 16px;
+  }
+}

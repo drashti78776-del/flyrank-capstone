@@ -28,3 +28,10 @@ Since this is the setup phase, commands will be finalized as specific packages a
 ### Git Conventions
 - **Commit Format:** Conventional Commits (e.g., `feat:`, `fix:`, `docs:`, `chore:`, `style:`, `refactor:`).
 - **Branching:** Main branch `main` as the production branch. Working branches in the format `feature/*` or `fix/*`.
+
+## Project Rules & Constraints
+
+1. **Interactive Form Validation & State:** All user forms must perform validation on input field `blur` and subsequent `change` events once a field is touched. Inputs must be strictly sanitized using regular expressions (e.g., alphanumeric usernames, letters-only full names) and show clear inline error states.
+2. **Accessibility Compliance (A11y):** Form fields must implement WAI-ARIA standards. Interactive inputs must bind to labels using `htmlFor` and include `aria-invalid` and `aria-describedby` pointing to error messages. Success alerts must use `role="alert"` and manage focus programmatically.
+3. **Automated Testing Requirement:** Any newly added stateful UI component or helper utility must include a corresponding `.test.tsx` (or `.test.ts`) unit test suite using Vitest and React Testing Library, verifying default render state, invalid input handling, and form submission flows.
+

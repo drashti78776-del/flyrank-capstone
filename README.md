@@ -1,55 +1,36 @@
-# FlyRank AI Capstone Project
-
-This repository contains the capstone project for the **Frontend AI Engineering** track of the FlyRank AI Internship.
-
-## Intern Details
-- **Name:** Drashti Patel
-- **Track:** Frontend AI Engineering
-- **Role:** Intern (Frontend AI Developer)
-- **Phase:** Week 1 - Environment and AI Toolchain Setup
-
----
-
-## Description
-This capstone project is a hands-on showcase developed during the FlyRank AI Internship. It highlights the intersection of modern frontend web technologies with AI-assisted software engineering workflows (e.g., using Antigravity, Claude Code, or Cursor rules).
-
-### Key Objectives:
-- Develop a production-grade web interface.
-- Implement responsive, high-fidelity UI/UX component systems.
-- Integrate AI capabilities and developer workflows directly into the coding environment.
-
----
-
-## Project Structure
-- `.gitignore` - Standard files and folders to exclude from version control.
-- `LICENSE` - Open-source MIT License.
-- `CLAUDE.md` - Key commands (build, run, test) and coding style/conventions.
-- `README.md` - Project documentation and onboarding overview.
-
----
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
-### Prerequisites
-- [Node.js (LTS version)](https://nodejs.org/)
-- [Git](https://git-scm.com/)
+First, run the development server:
 
-### Installation
-1. Clone the repository:
-   ```bash
-   git clone <repo-url>
-   cd flyrank-capstone
-   ```
-2. Install dependencies (once initialized):
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-### Development & Execution
-Refer to the [CLAUDE.md](file:///C:/Users/drash/.gemini/antigravity/scratch/flyrank-capstone/CLAUDE.md) file for the full list of development commands, including how to run the development server, build for production, and run unit tests.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
----
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Internship Roadmap
-- **Week 1:** Setup environment, initialize capstone repo, configure AI toolchain, and set up project conventions. (Completed)
-- **Week 2+:** Feature implementation, UI/UX development, AI integrations, and deployment. (Upcoming)
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
